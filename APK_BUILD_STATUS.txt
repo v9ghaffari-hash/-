@@ -1,0 +1,5 @@
+Build failure diagnosis (2026-12-26)
+The uploaded GitHub Actions log shows the job failed before Gradle ran. The action android-actions/setup-android@v3 invoked sdkmanager with the legacy package name "tools". sdkmanager reported: Warning: Failed to find package 'tools', then exited with code 1. This is the direct cause in the supplied log.
+The workflow now avoids that setup action and uses the Android command-line tools already present on GitHub-hosted Ubuntu runners, installing only platforms;android-35 and build-tools;35.0.0.
+APK build and device installation still need to be run in GitHub Actions / on an Android device; this archive itself is source, not a compiled APK.
+Screen-on duration choices are configured through a long press on the artwork: 5, 15, 30, 60, 120 minutes, or always on. The selection is persisted. After the selected interval, the app clears FLAG_KEEP_SCREEN_ON and normal Android display timeout behavior resumes.
